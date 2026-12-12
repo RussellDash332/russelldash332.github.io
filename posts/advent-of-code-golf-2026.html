@@ -1,0 +1,391 @@
+<!DOCTYPE HTML>
+
+<html>
+<head>
+<title>Advent of Code(golf) 2026</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, user-scalable=no" name="viewport"/>
+<link href="../assets/css/main.css" rel="stylesheet"/>
+<link href="../media/russell.png" rel="icon"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        renderMathInElement(document.body, {
+            delimiters: [
+                {left: "$$", right: "$$", display: true},
+                {left: "\\[", right: "\\]", display: true},
+                {left: "$", right: "$", display: false},
+            ],
+            throwOnError: false,
+            strict: false,
+        });
+    });
+    </script>
+</head>
+<body class="is-preload">
+<section id="header">
+<header>
+<a class="active" href="https://russelldash332.github.io/">
+<span class="image avatar"><img alt="" src="../media/profile.jpg"/></span>
+<h1 id="logo">Russell Saerang</h1>
+</a>
+<p>NUS Data Science and Analytics 2024, Systems Analyst at PSA Singapore</p>
+</header>
+<nav id="nav"><ul><li><a class="active" href="index.html">Back to all write-ups</a></li><br/><li><a href="#advent-of-code-golf-2026">Advent of Code(golf) 2026</a></li><li><a href="#day-1-142-bytes" style="font-size: 0.95em; font-weight: 500;">Day 1 - 142 bytes</a></li><li><a href="#day-2-112-bytes" style="font-size: 0.95em; font-weight: 500;">Day 2 - 112 bytes</a></li><li><a href="#day-3-250-bytes" style="font-size: 0.95em; font-weight: 500;">Day 3 - 250 bytes</a></li><li><a href="#day-4-173-bytes" style="font-size: 0.95em; font-weight: 500;">Day 4 - 173 bytes</a></li><li><a href="#day-5-340-bytes" style="font-size: 0.95em; font-weight: 500;">Day 5 - 340 bytes</a></li><li><a href="#day-6-735-bytes" style="font-size: 0.95em; font-weight: 500;">Day 6 - 735 bytes</a></li><li><a href="#day-7-535-bytes" style="font-size: 0.95em; font-weight: 500;">Day 7 - 535 bytes</a></li><li><a href="#day-8-191-bytes" style="font-size: 0.95em; font-weight: 500;">Day 8 - 191 bytes</a></li><li><a href="#day-9-520-bytes" style="font-size: 0.95em; font-weight: 500;">Day 9 - 520 bytes</a></li><li><a href="#day-10-668-bytes" style="font-size: 0.95em; font-weight: 500;">Day 10 - 668 bytes</a></li><li><a href="#day-11-461-bytes" style="font-size: 0.95em; font-weight: 500;">Day 11 - 461 bytes</a></li><li><a href="#day-12-508-bytes" style="font-size: 0.95em; font-weight: 500;">Day 12 - 508 bytes</a></li></ul></nav>
+<footer>
+<ul class="icons">
+<li><a class="icon brands fa-linkedin-in" href="https://www.linkedin.com/in/nicholasrussellsaerang/" rel="noopener noreferrer" target="_blank"><span class="label">LinkedIn</span></a></li>
+<li><a class="icon brands fa-instagram" href="https://www.instagram.com/russellsaerang2702/" rel="noopener noreferrer" target="_blank"><span class="label">Instagram</span></a></li>
+<li><a class="icon brands fa-github" href="https://github.com/RussellDash332/" rel="noopener noreferrer" target="_blank"><span class="label">Github</span></a></li>
+<li><a class="icon brands fa-medium-m" href="https://medium.com/@russellsaerang" rel="noopener noreferrer" target="_blank"><span class="label">Medium</span></a></li>
+<li><a class="icon solid fa-envelope" href="mailto:russellsaerang@gmail.com"><span class="label">Email</span></a></li>
+</ul>
+</footer>
+</section>
+<div id="wrapper">
+<div id="main">
+<section id="post">
+<div class="image main" data-position="center">
+<img alt="" src="../media/banner.jpg"/>
+</div>
+<div class="container"><div class="post-container"><h2 id="advent-of-code-golf-2026">Advent of Code(golf) 2026</h2>
+<div class="date"><p>12 December 2026</p></div>
+
+<p>It's about time I repeat the same challenge that I did <a href="https://russelldash332.github.io/posts/advent-of-code-golf-2025.html">last year</a>. This means I don't have to repeat the introduction and the context as to why I am doing this. Same rules, same Python, same everything!</p>
+<figure style="text-align: center;">
+<img alt="It's time!" object-fit="contain" src="media/itstime.gif" width="50%"/>
+</figure>
+<p>All the basilisks can be found here: <a href="https://github.com/RussellDash332/advent-of-code/blob/main/aoc-2023/basilisk.py">AOC 2023</a>, <a href="https://github.com/RussellDash332/advent-of-code/blob/main/aoc-2024/basilisk.py">AOC 2024</a>, <a href="https://github.com/RussellDash332/advent-of-code/blob/main/aoc-2025/basilisk.py">AOC 2025</a>, <a href="https://github.com/RussellDash332/advent-of-code/blob/main/aoc-2026/basilisk.py">AOC 2026</a>.</p>
+<h3 id="day-1-142-bytes">Day 1 - 142 bytes</h3>
+<div class="aocgolf">
+<pre><code class="language-python">from collections import*;C=Counter(map(int,open(0)));a,b,c,*_,d,e,f=C.most_common();print('Part 1:',a[0]*b[0]*c[0],'\nPart 2:',d[0]*e[0]*f[0])
+</code></pre>
+</div>
+<p>A classic! Instead of sorting the items list of the <code>Counter</code> (by doing <code>sorted(C.items(),key=lambda x:x[1])</code>), we can use <code>Counter.most_common()</code> to sort them by (descending) frequency. Since we only need top 3 and bottom 3, we can use sequence unpacking <code>a,b,c,*_,d,e,f</code> to extract the six values accordingly.</p>
+<h3 id="day-2-112-bytes">Day 2 - 112 bytes</h3>
+<div class="aocgolf">
+<pre><code class="language-python">S=[*map('rvbgyo'.index,input())];[[p:=0,[p:=p+6-(p+x)%6for x in S],print(f'Part {t}:',p),S.sort()]for t in(1,2)]
+</code></pre>
+</div>
+<p>For part 1, the idea is to map <code>rogybv</code> into the index and then find the distance using basic arithmetic. However, for <code>r</code> you should map it to <code>6</code> instead of <code>0</code>. So it makes sense to make the initial string <code>_ogybvr</code> instead.</p>
+<p>Then, when it comes to part 2, you realize that the optimal ordering is now <code>rvbgyo</code>, meaning you stack all <code>r</code>s first, then <code>v</code>s, and so on. So, I decided to modify the logic of part 1 to use <code>rvbgyo</code>, and then negate the added distance (still modulo 6).</p>
+<p>Putting <code>S.sort()</code> last is such that when <code>t = 1</code>, it is preparing for <code>t = 2</code>. The second sort does nothing.</p>
+<h3 id="day-3-250-bytes">Day 3 - 250 bytes</h3>
+<div class="aocgolf">
+<pre><code class="language-python">M=[*open(0)];H={(r,c)for r in range(len(M))for c in range(len(M[0])-1)if'.'&gt;M[r][c]};[print(f'Part {t}:',sum((0,r-s==c-d&gt;0,1)[t]*(((r+s-d+c)/2,(c+d-r+s)/2)in H)*(((r+s+d-c)/2,(c+d+r-s)/2)in H)for r,c in H for s,d in H if(r,c)&gt;(s,d))//t)for t in(1,2)]
+</code></pre>
+</div>
+<p>In a nutshell, loop through all the tree pairs instead of the $O(R^2C^2)$ bruteforce. For any two distinct tree pairs located at $(r, c)$ and $(s, d)$, if the two form a diagonal of the square, then the other two points are supposed to be located at $(\frac{r+s\pm(d-c)}{2}, \frac{c+d\pm(r-s)}{2})$, so we just check if both of them contain trees.</p>
+<p>The one last gotcha with this method is handling symmetry. For part 1, we simply further filter if $r-s = c-d &gt; 0$ because we want axis-aligned squares, so this ensures every square is counted once. However, for part 2 there is no such filter, and since a square has two diagonals, we divide the answer by 2 for the final answer.</p>
+<p><strong>Honorable mention</strong> goes to this code that I haven't found the source of. It's horrificly short, but assumes the input size of $141 \times 141$ and the sparsity of the trees in the input. Still, bitset trick never fails to amaze me.</p>
+<div class="aocgolf">
+<pre><code class="language-python">for c in open(n:=0,'rb').read():n=n&lt;&lt;25%c|c%2
+for k in 701,7**6:print(sum(((m:=n&amp;n&gt;&gt;a*5)&amp;m&gt;&gt;a*706%498461)%31for a in range(1,k)))
+</code></pre>
+</div>
+<h3 id="day-4-173-bytes">Day 4 - 173 bytes</h3>
+<div class="aocgolf">
+<pre><code class="language-python">f=lambda s:min(i for i in range(1,len(s)+1)if all(len({*s[j::i]}-{'?'})&lt;2for j in range(i)));print('Part 1:',sum(map(f,M:=open(0).read().split())),'\nPart 2:',f(''.join(M)))
+</code></pre>
+</div>
+<p>Simpler to implement than yesterday's problem. Just brute-force all possible periods in $[1, n]$ and then for a given period $k$, check that for all $k$ modulos, all the characters at the same indices modulo $k$ are either all <code>'?'</code> or contains exactly one non-<code>'?'</code> character. Once we can find the answer for a given string, we simply sum all of these return values for part 1, but only return the answer for the joined string at part 2.</p>
+<p>For example, if our string is <code>rog??rog?v</code> and $k = 3$, we check that for each modulos $0, 1, 2$ respectively, the collected characters are respectively <code>{'r', '?', 'o', 'v'}</code>, <code>{'o', '?', 'g'}</code>, <code>{'g', 'r', '?'}</code>, which is not a valid period since all of these sets contain multiple non-<code>?</code> characters at once. But, if $k = 5$, then the sets are <code>{'r'}</code>, <code>{'o'}</code>, <code>{'g'}</code>, <code>{'?'}</code>, and <code>{'?', 'v'}</code>. As mentioned previously, these are all valid sets, so $k = 5$ is a valid period.</p>
+<h3 id="day-5-340-bytes">Day 5 - 340 bytes</h3>
+<div class="aocgolf">
+<pre><code class="language-python">S=input()[1:-1].split('] [');Q=[0];D=Q+[M:=9999]*M;[(y:=int(str(x)+p if p.isdigit()else str(x).replace(p[0],p[3])if'-'in p else[k:=ord(p[0])%6%4,z:=int(p[1:]if k&lt;2else 1),*[x*z,x//z,x//10,oct(x)[2:]]][k+2]))&lt;=M==D[y]!=D.__setitem__(y,D[x]+1)!=Q.append(y)for x in Q for p in S];print('Part 1:',sum(i for i in Q if D[i]&lt;4),'\nPart 2:',sum(Q))
+</code></pre>
+</div>
+<p>Essentially this is trying to do BFS once to solve both parts simultaneously. First, using <code>input()[1:-1].split('][')</code> is better than <code>[p[1:-1]for p in input().split()]</code>. Next, the BFS distance array values being set at 9999 except at index 0 (which is set at 0), is also fine because any number is reachable in at most 9999 steps (in fact, my input has maximum reachable steps of 12).</p>
+<p>Next, the parsing. Ultimately it's about handling the six different cases into one, but the <code>[A-&gt;B]</code> and <code>[A]</code> are just entirely different because you have to convert <code>x</code> to its string form so I had to create some exceptions. Otherwise, you can precompute the next-state values safely without any type/indexing errors, and then just index on the correct case. I figured using <code>ord(p[0])%6%4</code> was the way to go because it maps <code>'*/bo'</code> to <code>[0, 1, 2, 3]</code> respectively.</p>
+<p>Once we're done with the BFS, we just sum all the indices whose distance is at most 3 for part 1, and then since we never pop anything out of <code>Q</code>, this queue will contain all the reachable numbers exactly once, so we simply sum up the elements in <code>Q</code> to solve part 2.</p>
+<h3 id="day-6-735-bytes">Day 6 - 735 bytes</h3>
+<div class="aocgolf">
+<pre><code class="language-python">Y=2026;R=[0,1,2,3];G={};F=G.setdefault;[[t:=s.split('-'),[F(a:=int(t[0]),[]).append(b)!=F(b,[]).append(a)for b in map(int,t[1].split(','))]]for s in open(0)];C=[i for i in G if len(G[i])&lt;3]+R[1:];E=lambda s:[D:={s:0},Q:=[s],[v in D or[D:={**D,v:D[u]+1},Q.append(v)]for u in Q for v in G[u]],D][3];H=[*map(E,C)];print('Part 1:',Z:=max(set.intersection(*([M:=max(h.values()),{i for i in G if 2*h[i]==M}][1]for h in H[:4]))));a=H[c:=min(i for i in R if H[i][3]-H[i][1]&gt;13)][Y];e=min(H[i][Y]-H[c][C[i]]for i in R if H[i][1]-H[i][2]&gt;46);W=99+M;[print(f'Part 2: {x},{y}')for x in range(W)for y in range(W)if all((abs(p-x+(a+e)//2)+abs(q-y+(a-e)//2),abs(x-p)+abs(y-q))==(H[c][k+1],h[Y])for(p,q),k,h in zip(((47,30),(29,59),(56,35)),R,H[4:]))]
+</code></pre>
+</div>
+<p>This is an excruciating one.</p>
+<p>The first part of the code is to set up the connection graphs. In this case, I decided to use a dictionary of lists so we can use <code>G.setdefault</code> to populate the lists accordingly. Once done, notice that we had to perform BFS on multiple vertices, so I had to package this BFS into a lambda function that I called <code>E</code>. The array <code>H</code> is just all the BFS distance arrays when performing BFS on each of the 4 corners plus vertices <code>1,2,3</code>, a total of 7 BFS runs.</p>
+<p>The center of the grid must have distance <code>M//2</code> to all the four corners, where <code>M</code> is the maximum Manhattan distance (from one corner to its opposite diagonal), so we can use <code>set.intersection</code> to find the one and only such index with that particular distance to all.</p>
+<p>Part 2 is what made this golfing went haywire. You have the coordinates of lights <code>1,2,3</code> fixed at <code>((47,30),(29,59),(56,35))</code>, and you already have the distance of each of the three to every other points. The caveat of the challenge is that I have to try not to assume the grid size of $41 \times 41$, so I had to reverse engineer the length and width of the grid by using math.</p>
+<p>Notice that the Manhattan distance from the three points to each other is fixed: 14, 47, and 51. This means I can exploit these values to find the two top corners' (top left and top right) coordinates. Since point 1 is on point 3's top left side, this means the Manhattan distance of the top left corner to point 3 versus the Manhattan distance of the top left corner to point 1 must differ by exactly 14. In the same way, the top right corner must be a point such that its Manhattan distance to point 1 must be exactly 47 more than the Manhattan distance to point 2. For each case, there's only 4 (and then 3) possible choices of the corners, so once we narrow it down we are able to find out the grid's dimensions.</p>
+<p>Reusing the maximum Manhattan distance <code>M</code>, which is basically just the sum of the grid's width and length, we can bruteforce from <code>(0, 0)</code> to <code>(99+M, 99+M)</code> because the answer to part 2 is not going to be <code>M</code> away from lights <code>1,2,3</code>. But how do we check which point has the correct distance to <code>1,2,3</code> and the four corners?</p>
+<p>Let's start with the four corners. We have done BFS before, so if the answer is $(x, y)$, the corner's position is $(p, q)$, and the BFS distance array is $D$ we know that $|x-p|+|y-q|=D[2026]$, but the corner's alone are not enough to narrow down as we might still have multiple candidates. This is the easy part anyways, so let's see what to do with the three points of interest <code>1,2,3</code>.</p>
+<p>Earlier, when we have determined the top left and right corners, let's denote these corners as $c, d$. The length of the grid will be the Manhattan distance of such two corners, $D_c[d]$. Also, notice that $$D_c[2026]+D_d[2026] = D_c[d]+2(x-c_x) \Rightarrow x-c_x = \frac{D_c[2026]+D_d[2026]-D_c[d]}{2}$$ where $x-c_x$ is the relative vertical $x$-index of our answer (not the coordinate), which also means we can find its horizontal $y$-index (again, not the coordinate) by doing $$y-c_y = D_c[2026]-(x-c_x) = \frac{D_c[2026]-D_d[2026]+D_c[d]}{2}$$</p>
+<p>In the code, I defined $a = D_c[2026]$ and $e = D_d[2026]-D_c[d]$, so we know that $x-c_x = \frac{a+e}{2}$ and $y-c_y = \frac{a-e}{2}$. Consequently, we can use $c_x$ and $c_y$ to add more constraints to our answer $(x, y)$: for a point of interest $(p, q)$, we have $D_c[(p, q)] = |p-c_x|+|q-c_y| = |p-x+\frac{a+e}{2}|+|q-y+\frac{a-e}{2}|$, thus our code checking the equality between <code>abs(p-x+(a+e)//2)+abs(q-y+(a-e)//2)</code> and <code>H[c][k+1]</code>.</p>
+<p>With all these equations, it should be enough to narrow things down to exactly one point: our answer for part 2!</p>
+<h3 id="day-7-535-bytes">Day 7 - 535 bytes</h3>
+<div class="aocgolf">
+<pre><code class="language-python">E=1e-8;B={};Z='~';C=lambda c:complex(*map(int,c.split(',')));f=lambda r,p,a,s:[k!=p!=r.update({k:r.get(k,0)-a*v})!=abs(r[k])&lt;E!=r.pop(k)for k,v in s.items()];[[l:=len(c:=u.split()),r:={c[0]:1,Z:C(c[3])}if l&lt;5else{c[0]:1,c[4]:-1,Z:C(c[2])}if l&lt;6else{c[0]:-2,c[3]:1,c[5]:1},[f(r,p,r.pop(p),B[p])for p in B if p in r],[s:={k:v/r[p:=min(r)]for k,v in r.items()},[f(t,p,t.pop(p),s)for t in B.values()if p in t],B.update({p:s})]]for u in open(0)];[[z:=B[k][Z],print(f'Part {t}: {int(z.real)},{int(z.imag)}')]for k,t in(('SHOVEL',1),('X',2))]
+</code></pre>
+</div>
+<p>Part 1 can be done by brute force, but not part 2. This is due to some equations having at least two unknowns, but a few of them actually resolves to a unique solution. Clearly, this boils down to solving a linear system. Since I can't import any external library like <code>z3</code> or <code>sympy</code>, guess I had to go nuclear and implement Gaussian elimination! Except this time the matrix is quite sparse so I didn't have to go all ham like what I did <a href="https://github.com/RussellDash332/advent-of-code/blob/main/aoc-2023/basilisk.py#L48">here</a>.</p>
+<p>The population of the matrix is the simpler part of the problem, since you can just use the length of the tokens for each line of input and parse accordingly: <code>X is at 123,456</code> has 4 tokens, <code>Y is -2,+8 from X</code> has 5 tokens, and <code>Z is between X and Y</code> has 6 tokens. Here, I decided to use a dictionary of terms mapped to their coefficients, along with the sentinel term for the constants, combined into one as a complex number, so if the difference is <code>-2,+8</code> this gets parsed to <code>-2+8j</code>.</p>
+<p>The harder part of the problem is combining the forward substitution and the backwards elimination in one go. Here, I decided to wrap one of the elementary row operation into a function <code>f</code> that we can use for both phases of the Gaussian elimination. The dictionary <code>B</code> in the code is a dictionary of dictionaries: one pivot term mapped to the sparse matrix entry with that term as the pivot.</p>
+<p>What's worth noting is the choice of the sentinel term <code>'~'</code>. Since we're doing a forward elimination, the constant term should go last, meaning I have to choose a character that is after the uppercase letters, so using a sentinel like <code>'@'</code> will fail.</p>
+<p>In the end, we simply check the sentinel term of the rows whose pivots are both <code>SHOVEL</code> and <code>X</code> to answer both parts.</p>
+<blockquote>
+<p>If you happen to be using <code>z3</code>, beware of using <code>z3.Int</code> since some hidden points are actually non-lattices, forcing you to use <code>z3.Real</code> or its equivalent.</p>
+</blockquote>
+<h3 id="day-8-191-bytes">Day 8 - 191 bytes</h3>
+<div class="aocgolf">
+<pre><code class="language-python">S,s,t=open(0);L=len(S)-7;[print(f'Part {p+1}:',''.join(map(f:=lambda x:x&gt;L and f((n:=round((2*x-2*L)**.5))*(n+3)//2+L-x)or S[x+5],range(u:=int(s[16:])+10**14*p,u+int(t[17:])))))for p in(0,1)]
+</code></pre>
+</div>
+<p>Finally a short one! Again, I am aware there are shorter codes but they assume the password size and/or the seed size, which is what I try not to do.</p>
+<p>Anyways, in this question, we will attempt to solve this question recursively. Suppose the length of the seed, denote as $S$, is $L$, then the character at index $x$ is indeed $S[x]$ if $x &lt; L$. Else, let's see some of the patterns early on:</p>
+<ul>
+<li>Index $L$ is the same as index $0$, both indices sum to $L$</li>
+<li>Index $L+1$ is the same as index $2$, both indices sum to $L+3$</li>
+<li>Index $L+2$ is the same as index $1$, both indices sum to $L+3$</li>
+<li>Index $L+3$ is the same as index $4$, both indices sum to $L+7$</li>
+<li>Index $L+4$ is the same as index $3$, both indices sum to $L+7$</li>
+<li>Index $L+5$ is the same as index $2$, both indices sum to $L+7$</li>
+<li>Index $L+6$ is the same as index $6$, both indices sum to $L+12$</li>
+<li>Index $L+7$ is the same as index $5$, both indices sum to $L+12$</li>
+<li>Index $L+8$ is the same as index $4$, both indices sum to $L+12$</li>
+<li>Index $L+9$ is the same as index $3$, both indices sum to $L+12$</li>
+</ul>
+<p>Notice that the pattern heavily relies on traingular numbers. So, if we group all the indices after $L-1$ by their indices sum, say group $n=0,1,2,\cdots$ will have the index and reference index sum to $L+\frac{(n+2)(n+3)}{2}-3=L+\frac{n(n+5)}{2}$. Then, notice that index $L-1+x$ will be in group $n$ if the next triangular number not less than $x$ is $T_{n+1} = \frac{(n+1)(n+2)}{2}$. This means, given $x$ we can reverse engineer which group number the index $L-1+x$ belongs to.</p>
+<p>$$
+\begin{align*}
+x &amp;\le \frac{(n+1)(n+2)}{2} \\
+2x &amp;\le n^2+3n+2 \\
+n^2+3n+(2-2x) &amp;\ge 0 \\
+n &amp;\ge \frac{\sqrt{9-4(2-2x)}-3}{2} \\
+n &amp;\ge \frac{\sqrt{8x+1}-3}{2} \\
+\end{align*}
+$$</p>
+<p>which implies that given index $L-1+x$, the group number should be $\left\lceil\frac{\sqrt{8x+1}-3}{2}\right\rceil$. So, if now $x$ is the query index, the group number should be $\left\lceil\frac{\sqrt{8(x-L)+9}-3}{2}\right\rceil$, and since the input $x$ and the recursed $x'$ must sum to $L+\frac{n(n+5)}{2}$, we simply recurse to index $\frac{n(n+5)}{2}+L-x$.</p>
+<p>After implementing this, I realized that starting from index 1 saves one or two more characters, and thus the code actually makes use of $x = x_{old}+1$ and therefore the group number becomes $\left\lceil\frac{\sqrt{8(x-L)+1}-1}{2}\right\rceil$ and the recursed index becomes $\frac{n(n+3)}{2}+L-x$, which is what you see in the current code above.</p>
+<p>The next logic is parsing the input. Since there are only 3 lines, I can unpack to <code>S,s,t</code> and take the start value using <code>int(s[16:])</code>, the length value using <code>int(t[17:])</code>, and the seed <code>S</code> with the first 6 characters <code>'Seed:</code> still being retained to save some more characters, thus the <code>S[x+5]</code> at the back case. Using <code>x&gt;L and f(...)or S[x+5]</code> is shorter than <code>f(...)if x&gt;L else S[x+5]</code> in this case since <code>f(...)</code> will never return an empty string and is therefore truthy, so the trick can be used.</p>
+<p>Here's where the magic lies: we can remove the usage of <code>math.ceil</code> and cut ~25 characters by using this interesting property: $$\left\lceil\frac{\sqrt{8(x-L)+1}-1}{2}\right\rceil = \left\lceil\sqrt{2(x-L)+\frac{1}{4}}-\frac{1}{2}\right\rceil = \text{round}\left(\sqrt{2(x-L)}\right)$$</p>
+<details>
+<summary>Here's proof</summary>
+<div class="boxed">
+Suppose this equal value is $n$, then by definition of ceiling $\lceil x \rceil$, we have $$n-1 &lt; \sqrt{2(x-L)+\frac{1}{4}}-\frac{1}{2} \le n$$
+or equivalently $$n-\frac{1}{2} &lt; \sqrt{2(x-L)+\frac{1}{4}} \le n+\frac{1}{2}$$
+At the same time, by definition of $\text{round}$, $$n-\frac{1}{2} \le \sqrt{2(x-L)} &lt; n+\frac{1}{2}$$
+So, squaring the last two inequalities will respectively yield $$n^2-n+\frac{1}{4} &lt; 2(x-L)+\frac{1}{4} \le n^2+n+\frac{1}{4} \Rightarrow n^2-n &lt; 2(x-L) \le n^2+n$$ and $$n^2-n+\frac{1}{4} \le 2(x-L) &lt; n^2+n+\frac{1}{4}$$
+Since $2(x-L)$ is an integer, its value will always be strictly larger than $n^2-n$ and not more than $n^2+n$, concluding that both inequalities are essentially the same.
+</div>
+</details>
+<h3 id="day-9-520-bytes">Day 9 - 520 bytes</h3>
+<div class="aocgolf">
+<pre><code class="language-python">L=len;D=[{-1,J:=-1000},{1,J},{-1,-J},{1,-J},x:={-1,1},y:={-J,J},x|y];E=enumerate;H={r-c*J:D[ord(s)%20%7]for r,x in E(open(0))for c,s in E(x)if'#'&lt;s};Q=[1];[[[G:=H|{},[H.update({p:[z:={q for q in H[p]if-q in H.get(p+q,D)},C:={q for q in z if L(H[p+q])==2}][L(C)&gt;1]})!=t&gt;1==L(C)!=[f:=[p+min(C)],v:=p,L([L(H[u])==2!=f.append(g:=2*u-v+sum(H[v:=u]))for u in f])+1&lt;L(H)!=H[p].discard(g-p)]for p in G],G!=H!=Q.append(1)]for e in Q]!=print(f'Part {t}:',sum(-~p*(3300221&gt;&gt;4*D.index(H[p])&amp;15)for p in H if H[p]in D))for t in(1,2)]
+</code></pre>
+</div>
+<p>I had fun golfing this one!</p>
+<p>For part 1, we basically just try to keep looping through all cells in the grid. If a cell has exactly two neighboring confirmed traces, then then we can resolve the trace for that cell to connect to these exact two neighbors. Technically brute-force + while-loop. The hard part comes to part 2 where we have to actually form exactly one big loop.</p>
+<p>Initially, I was solving part 2 with backtracking and <a href="https://github.com/RussellDash332/pytils/blob/main/ufds.py">UFDS-with-rollback</a>, which worked and was pretty fast (about 0.3s), but the code was EXTREMELY long because of the UFDS itself. However, I managed to find an entirely different idea to solve the problem.</p>
+<p>Basically, for each non-obstacle grid, you list down all the possible neighbor cells that the trace connects with as a graph. Then, for each cell, we populate the neighbors that are confirmed to connect to this cell of interest. If there's exactly 2 of them, we know what trace to fill in for the cell. For example, this small grid below.</p>
+<pre><code class="language-text">F7
+Lx
+</code></pre>
+<p>We see that for the cell at row 1 column 1 (0-indexed) or call it $(1, 1)$ (marked as <code>x</code>), its neighboring cells that connects to this cell is only the two at row 0 column 1 and row 1 column 0. So, we know that the trace has to be the one that connects $(0, 1)$ and $(1, 0)$, in this case a <code>J</code>. If we keep spamming the graph update until there's no longer an update, then part 1 is done.</p>
+<p>Part 2 is the tricky one. Let's start with finding the cells who has one confirmed neighbor. If we follow the traces along its sole neighbor, we should be able to narrow down the candidate connections that actually closes the loop prematurely.</p>
+<pre><code class="language-text">F--7
+|F7|
+||||
+||x.
+||..
+LJ.J
+</code></pre>
+<p>Let's use a new example, and this time let's focus on row 3 column 2, or $(3, 2)$ (marked as <code>x</code>). It has one confirmed neighbor at $(2, 2)$, so if we follow along, the cells here will have exactly two neighbors: <strong>where we came from</strong>, and <strong>where it leads us to next</strong>. In doing so, we'll go this route: $(3, 2) \rightarrow (2, 2) \rightarrow (1, 2) \rightarrow (1, 1) \rightarrow \ldots \rightarrow (2, 3) \rightarrow (3, 3)$. When we reach $(3, 3)$ notice that it still has 3 candidate connections: $(2, 3), (3, 2), (4, 3)$, which no longer has exactly two candidate neighbors, but we can rule out that $(3, 2) \leftrightarrow (3, 3)$ should not be connected because that would close the loop that we had via follow-along and leave some traces behind like $(5, 3)$. Then, in future iterations, it will pass $(3, 2)$ again but with one less candidate, so now that the valid candidates are only $(2, 2)$ and $(4, 2)$, we have no choice but to fill in $(3, 2)$ with <code>|</code>.</p>
+<p>Now that we understand the main idea behind the solution, let's break down the golfed code one by one:</p>
+<ul>
+<li><strong>Storing the graph</strong>. Instead of storing a map between a cell position to its list of neighbours, we store the list of directions instead as seen in <code>H={r-c*J:D[ord(s)%20%7]for r,x in E(open(0))for c,s in E(x)if'#'&lt;s}</code>. But what's the <code>ord(s)%20%7</code> supposed to mean? Notice that the seven possible trace values: <code>|-F7LJ.</code> can be mapped to <code>[4, 5, 3, 1, 2, 0, 6]</code> respectively using this one particular trick! So instead of using a dictionary to store the cost mapping and the direction mapping, we just have a list of 7 values for both!</li>
+<li><strong>The direction list</strong>. Using complex makes the most sense here, like storing <code>{1, -1j}</code> for traces going both downward and leftward, which corresponds to the <code>7</code> trace. However, since the value computation assures us that the grid size will not exceed 1000, we can instead multiply the column indices by 1000, and when computing the value we can just use <code>1+p</code> instead of <code>1+p.real+1000*p.imag</code>.</li>
+<li><strong>The cost list</strong>. Essentially, we're now storing them as a list of 7 values <code>[13, 7, 11, 5, 2, 3, 0]</code>, and then index depending on which modulo of the trace's ASCII value is. However, instead of storing <code>[13,7,11,5,2,3,0][D.index(H[p])]</code> we can compress the values into a single hexadecimal number <code>0x325b7d</code> or <code>3300221</code> in decimal so we can query the position accordingly: <code>3300221&gt;&gt;4*D.index(H[p])&amp;15</code>. For example if <code>D.index(H[p]) == 2</code> then we want the score of <code>11</code>, which means to get the <code>b</code> from <code>0x325b7d</code>. This is why we have to do bitshift by $4 \times 2 = 8$ times, and then get the last 4 bits using <code>&amp;15</code>, so in the end we have <code>3300221&gt;&gt;8&amp;15 == 11</code>.</li>
+<li><strong>The outer <code>while</code> loop</strong>. As usual, we try to have a list and then keep appending something to it if the iteration still goes on. In this case I call it <code>Q</code>, and populate the list with some dummy <code>1</code> values to indicate that the process of checking the equality of old and new graphs <code>G == H</code> is still going on.</li>
+<li><strong>The "Part 2" <code>while</code> loop</strong>. The same thing is being done during part 2's follow-along logic. Initially we have the pivot cell and the one neighbor in our "seen" frontier, so that's two cells. Then, as we follow along the path (repeatedly check if the current cell has two neighbors), we keep incrementing this "number of cells seen" and update the current and next cell positions. Suppose we're currently at <code>v</code> and the one confirmed neighbour is <code>u</code>, so <code>v</code> is at the list of <code>u</code>'s neighbors with exactly one other neighbor <code>g</code>. So, the next iteration must set our new current cell to be <code>u</code> and next one at <code>g</code>. Since the graph stores the directions instead, we have to offset the values accordingly, and I ended up with setting <code>g:=2*u-v+sum(H[v:=u])</code> because after obtaining <code>g</code>, <code>v</code> will be overwritten to be <code>u</code>. We simply need to add an overall guard on whether currently we are at part 2 of the question and whether there is exactly one confirmed neighbor for this pivot cell. Additionally, since <code>C</code> is the set of the confirmed candidates, if the length of <code>C</code> is exactly 1, then we can safely use <code>min(C)</code> instead of <code>C.pop()</code> which takes one more character.</li>
+<li><strong>The terminating cases</strong>. If after the tracing we have not seen everything in the grid, then we know the direct connection between the sentinel cell and the first pivot cell is not valid, so we do <code>H[p].discard(g-p)</code> accordingly. This sentinel cell <strong>might not</strong> be adjacent to the pivot cell, but the discard logic should still work regardless since nothing will happen. How to compute the number of "seen" vertices is basically the number of the "Part 2" <code>while</code> loop iterations, plus the two original cells that we have precluded, thus the check <code>L(&lt;while-loop&gt;)+1 &lt; L(H)</code>. Note that <code>+1</code> is used instead of <code>+2</code> because the list comprehension form of the <code>while</code> loop has one extra element.</li>
+<li><strong>Runtime</strong>. The resulting ran my input in only about 3-4 seconds, which is pretty respectable since my initial golfed code took 2 minutes because it stores all the graphs in one long list. Apparently directly modifying <code>G</code> and <code>H</code> is the way to go, since you might have about 300 copies of similar graphs, each of size approximately $140 \times 140 = 19600$, that's just a lot of information to store! Copying the graph also requires consideration: <code>{**H}</code> versus <code>H|{}</code>, or <code>H.update(...)</code> versus <code>H:=H|{...}</code> (the latter took way too long). There were many other hidden considerations and attempts to optimize both length and runtime, and I ended up with this 520-byte menace.</li>
+</ul>
+<p>Phew, that was a lot to explain. Do not expect to understand them at first glance, but I believe this is a sufficient and exhaustive breakdown :)</p>
+<h3 id="day-10-668-bytes">Day 10 - 668 bytes</h3>
+<div class="aocgolf">
+<pre><code class="language-python">from heapq import*;E=enumerate;Z=O=1;[[Q:=[],R:=[],G:={-1},M:=A.split(),[[k:=r+c*1j,(Q if t&gt;'@'else R if t&gt;'.'else[]).append(k),t&gt;'#'!=G.add(k)]for r,s in E(M)for c,t in E(s)],f:=tuple(Q),S:={},I:=S.get,U:=S.update,[[k:=len(F:=[(c(z),0,i,z)for i,z in E(q)]),U({s:0for s in q}),[[p:=heappop(F),g:=p[1]+1,u:=p[3],u!=y!=M.append(0),[g&lt;I(x:=tuple(v+d*(v+d in G)for v in u)if tuple==type(u)else(u+d in G)*d+u,1e9)!=U({x:g})!=heappush(F,(g+c(x),g,k:=k+1,x))for d in(-1,-1j,1,1j)]]for _ in M if F],M:=[0]]for c,q,y in((lambda z:0,Q,0),(lambda z:max(map(I,z)),[tuple(R)],f))],Z:=Z*sum(map(I,R)),O:=O*S[f]]for A in open(0).read().split('\n\n')];print('Part 1:',Z,'\nPart 2:',O)
+</code></pre>
+</div>
+<p>The question boils down to using the A<em> algorithm. Part 1 can be done with BFS, but part 2 forces you to use A</em>, so why not make both the same kind of graph search: the BFS is using priority queue instead of queue, but we only keep track of the current cost so far, while A* uses the same priority queue, but now we keep track or current cost + heuristic cost.</p>
+<p>Since the input consists of multiple regions, we need to split with double-newline characters first, thus the <code>open(0).read().split('\n\n')</code>. Now for each region <code>A</code>, they are further split by the newlines, so <code>M:=A.split()</code>.</p>
+<pre><code class="language-text">###################
+#@#...#@....#@....#
+#.#.#.#.###.#.#####
+#...#.#.#.#.#.#...#  -&gt; this is the first A as one long string "##...##\n#@#...#@..."
+#.#####.#.#.#.#.#.#
+#....S#...#S#...#S#
+###################
+
+#########################
+#@..#.#@....#@..#.#@....#
+#.###.#.#####.#.#.#####.#
+#.....#.#...#.#.#.#.#...# -&gt; this is the second A
+#####.#.#.###.###.#.#.###
+#....S#....S#....S#....S#
+#########################
+</code></pre>
+<p>Instead of populating an adjacency graph, we just keep track of the positions of the non-obstacle cells in a set: enumerate <code>r,c</code> on the grid and see if <code>M[r][c]</code> is either <code>'S'</code>, <code>'@'</code>, or <code>'.'</code>. Since the possible characters when sorted are <code>['#', '.', '@', 'S']</code>, we can use <code>M[r][c]&gt;'#'</code> to check.</p>
+<p>We also have to populate the list of the robot positions and the list of shelter positions, which I respectively named <code>R</code> and <code>Q</code>. Once set, we will be basically doing the graph search twice using slightly different configurations:</p>
+<ul>
+<li>
+<p><strong>Part 1: the BFS.</strong> Instead of using the usual standard queue, we'll use the priority queue from <code>heapq</code> so the logic gets shared with the ones in part 2. The priority queue will mainly store just the distance travelled so far from the source, which means it's "the cost" and thus the heuristic essentially always equals to 0. The initial sources will be all the shelter positions, each one of them added into the queue with distance 0. There will be no end state, so just keep computing and populating the distance map. I used shelter positions as the sources instead of the robot positions for two reasons:</p>
+<ul>
+<li><strong>Our heuristic for the A* is the maximum BFS distance from all the points to their respective shelters</strong>. This heuristic is guaranteed to be both admissible and consistent (see NUS AI courses like CS2109S or CS3243 if you have no idea what I'm larping here). Initially, I wanted to use greedy best-first search for part 2, which means we just keep minimizing the heuristic instead of <code>cost+heuristic</code>, but using the example was sufficient to conclude that the particular method will not always yield the optimal path.</li>
+<li><strong>The BFS distance that we need is just the distance from robots to their respective shelters, which is the same as the distance from shelters to their respective robots.</strong> Note that the input is already designed such that each robot has exactly one designated shelter, so we don't have to worry about possible crossings between the robots and the shelters.</li>
+</ul>
+</li>
+<li>
+<p><strong>Part 2: the A*.</strong> The initial sources will instead be the positions of all the robots combined into one tuple <code>tuple(R)</code> and the end state will be all the shelter positions, denoted as <code>f:=tuple(Q)</code>. Now that we have the distance-to-shelter (heuristic) array from part 1's BFS, we can use this on top of the current distance traveled (cost) as our priority queue main comparison key, which resembles the <code>cost+heuristic</code> design.</p>
+</li>
+</ul>
+<p>With these tiny differences in mind, I can design the parameters for both searches accordingly:</p>
+<ul>
+<li><code>c</code>: the heuristic function for a given state <code>z</code>. For part 1, return <code>0</code>. For part 2, return <code>max(map(I, z))</code>, which means the maximum distance-from-shelter across all the points in the tuple <code>z</code>.</li>
+<li><code>q</code>: the initial sources as a list. For part 1, all the shelter positions <code>Q</code>. For part 2, just one source, the compound state of the robot positions, so <code>[tuple(R)]</code> instead of <code>tuple(R)</code>. What happens next is the population <code>S</code>, the <strong>shared</strong> distance array for both parts, where each element in <code>q</code> will be added into <code>S</code> with value <code>0</code>, this the <code>U:=S.update</code> since using <code>S.__getitem__</code> takes more bytes of code.<ul>
+<li>An interesting thing to take note is how this approach allows <code>S</code> to store distances for both parts since the first part only deals with one cell position which is represented as a complex number <code>r+c*1j</code>, while the second part uses a tuple of such complex singletons <code>(r_1+c_1*1j, r_2+c_2*1j, ..., r_n+c_n*1j)</code>, so there won't be a conflict in value due to the type difference.</li>
+</ul>
+</li>
+<li><code>y</code>: the end state, if any. Since we don't need any in part 1, we can just set <code>y=0</code> since the valid points to be visited during the BFS won't be equal to <code>0</code> as <code>M[0][0]</code> is always a wall <code>'#'</code>. For part 2, we use <code>f</code> which was already defined as the compound state of the shelters, <code>tuple(Q)</code>.</li>
+</ul>
+<p>Now, we're left with the happenings in the inner loop of the priority queue.</p>
+<ul>
+<li>Priority queue had to be used. If you go with the list-append approach and then repeatedly use <code>remove</code> on the minimum, it's going to take so much time, not even a minute is enough. Quadratic runtime really hurts in this case.</li>
+<li>I decided to reuse <code>M</code> that was only used once for the input parsing to <code>G</code> and then never again. With <code>M</code>, we can simulate a <code>while</code> loop on the priority queue with the checker <code>u!=y!=M.append(0)</code>. If <code>u != y</code>, we add another element to <code>M</code> to extend one more iteration. Otherwise, we don't append anything to <code>M</code> anymore. The issue is that for part 1, there is no stopper other than the priority queue being empty, so even with the existing <code>M</code> filled with the input rows, having extra elements in <code>M</code> doesn't matter. However, this matters for part 2 because when we hit <code>u == y</code>, the element of <code>M</code> that we are iterating on is not going to be the last one, so we have to reset <code>M</code> to <code>[0]</code> and the end of part 1 (doing the same in part 2 does nothing, but it's the optimal placement to save some bytees).</li>
+<li>Since the set <code>G</code> only stores the positions of the valid walkable cells, we can always iterate through the four directions <code>(-1,-1j,1,1j)</code> in this inner loop. For part 1, we want the transition <code>u -&gt; u+d</code> if <code>u+d</code> is valid, else we stay. Similarly for part 2, we want the transition $(u_1, u_2, \ldots, u_n) \Rightarrow ((u_1+d \text{ if valid}(u_1+d) \text{ else } u_1), (u_2+d \text{ if valid}(u_2+d) \text{ else } u_2), \ldots, (u_n+d \text{ if valid}(u_n+d) \text{ else } u_n))$. The validity check is simply whether the point is also in <code>G</code>. Also, to initialize <code>G</code>, we can use <code>{-1}</code> instead of <code>set()</code> because <code>-1</code> will never be a valid cell position.</li>
+<li>Storing <code>(cost+heuristic, cost, node)</code> isn't enough because it is possible that there are two different nodes with the same <code>cost</code> and same <code>heuristic</code> (at least for my input), so the comparison of the priority queue nodes falls to <code>node</code>, which is not comparable because this is either a complex number, or a tuple of complex numbers. Therefore, we have to add another tiebreaker <code>k</code> which is the time of insertion of this particular element. So, we store <code>(cost+heuristic, cost, k, node)</code> instead as shown in the golfed code.</li>
+</ul>
+<p>Finally, just handle the multiplication of the values obtained for each region <code>A</code> and then output the products accordingly. Boom!</p>
+<h3 id="day-11-461-bytes">Day 11 - 461 bytes</h3>
+<div class="aocgolf">
+<pre><code class="language-python">A=Z=2026;E=[*open(0)];[[I:=[(A-1,A+1)],[[e:=_.split(),h:=1e99,l:=-h,e[-2]&gt;'&lt;'!=(l:=int(e[8])),e[-2]=='&lt;'!=(h:=int(e[8])),v:=e[2]&gt;'a',x:=int(e[2*-~v]),Z:=[Z,x+Z*(2*v-1)][l&lt;Z&lt;h],J:=sorted((s,t)for a,b in I for s,t in[(max((x-b,a-x)[v],l),min((x-a,b-x)[v],h)),(a,min(b,l+1)),(max(a,h-1),b)]if s&lt;t),I:=[],[I.append(I and(a:=I[-1])[1]&gt;j[0]!=I.pop()and(a[0],j[1])or j)for j in J]]for _ in E[::1-2*k]],print(f'Part {k+1}:',[Z,sum(b+~a for a,b in I)][k])]for k in(0,1)]
+</code></pre>
+</div>
+<p>I have to say, using <code>eval</code> or <code>exec</code> for part 1 was extremely tempting, but then again rules are rules! And part 1 at first glance looks very different than part 2, so I was doubting whether they can be squashed into the same logic.</p>
+<p>To start, I think it's easier to see the alternate version, which has 467 bytes.</p>
+<div class="aocgolf">
+<pre><code class="language-python">A=Z=2026;E=[*open(0)];[[I:=[(A,A)],[[e:=_.split(),h:=1e99,l:=-h,e[-2]&gt;'&lt;'!=(l:=-~int(e[8])),e[-2]=='&lt;'!=(h:=~-int(e[8])),v:=e[2]&gt;'a',x:=int(e[2*-~v]),Z:=[Z,x+Z*(2*v-1)][l&lt;=Z&lt;=h],J:=sorted((s,t)for a,b in I for s,t in[(max((x-b,a-x)[v],l),min((x-a,b-x)[v],h)),(a,min(b,l-1)),(max(a,h+1),b)]if s&lt;=t),I:=[],[I.append(I and-~(a:=I[-1])[1]&gt;=j[0]!=I.pop()and[a[0],j[1]]or j)for j in J]]for _ in E[::1-2*k]],print(f'Part {k+1}:',[Z,sum(b-a+1for a,b in I)][k])]for k in(0,1)]
+</code></pre>
+</div>
+<p><strong>Let's start with part 2:</strong> how do we find all the values that when computed forward yields <code>2026</code>? To solve it, we have to represent these answers as intervals: initially you only have <code>[2026, 2026]</code>, and work backwards in reverse order of the instructions.</p>
+<p>When these instructions come, here's what happens:</p>
+<ul>
+<li><code>acc = acc + x</code>. If the result interval is $[a, b]$, we know that before this instruction the values lie in $[a-x, b-x]$</li>
+<li><code>acc = x - acc</code>. If the result interval is $[a, b]$, we know that before this instruction the values lie in $[x-b, x-a]$. Notice the $x-b$ and $x-a$ swapping positions because $a \le b \Rightarrow x-b \le x-a$.</li>
+<li>Otherwise, let's set a check interval $[lo, hi]$ in which the rule is only applied if the previous value lies in $[lo, hi]$<ul>
+<li>For <code>... if acc &lt; x</code>, we essentially set $[lo, hi]$ = $(-\infty, x-1]$.</li>
+<li>For <code>... if acc &gt; x</code>, we essentially set $[lo, hi]$ = $[x+1, \infty)$</li>
+</ul>
+</li>
+<li>Back to the instructions with no <code>if</code> keyword, this is essentially the same case as above but $[lo, hi] = (-\infty, \infty)$, so we can squash all of these cases into one single statement! Also, in the code, I set <code>\infty</code> as <code>1e99</code> since <code>1e9</code> will not be big enough considering the answer is able to reach trillions.</li>
+</ul>
+<p>Suppose we deal with the addition case first. We have $$acc_{new} = \begin{cases}
+acc_{old}+x &amp; \text{if } acc_{old} \in [lo, hi] \\
+acc_{old} &amp; \text{otherwise}
+\end{cases}$$</p>
+<p>If $acc_{old} \in [lo, hi]$, since $a \le acc_{new} \le b$, we have $a-x \le acc_{old} \le b-x$ and $lo \le acc_{old} \le hi$, meaning in when combined we have $$\max(a-x, lo) \le acc_{old} \le \min(b-x, hi)$$</p>
+<p>Otherwise, we have $a \le acc_{old} \le b$, but we also have either $acc_{old} \ge hi+1$ or $acc_{old} \le lo-1$, therefore we have $$acc_{old} \in [\max(a, hi+1), b] \cup [a, \min(b, lo-1)]$$</p>
+<p>Therefore, combining both subcases, if $acc_{new} \in [a, b]$, we have $$acc_{old} \in [\max(a-x, lo), \min(b-x, hi)] \cup [\max(a, hi+1), b] \cup [a, \min(b, lo-1)]$$</p>
+<p>Now the subtraction case. We have $$acc_{new} = \begin{cases}
+x-acc_{old} &amp; \text{if } acc_{old} \in [lo, hi] \\
+acc_{old} &amp; \text{otherwise}
+\end{cases}$$</p>
+<p>With similar casework as the addition, we have $$acc_{old} \in [\max(x-b, lo), \min(x-a, hi)] \cup [\max(a, hi+1), b] \cup [a, \min(b, lo-1)]$$</p>
+<p>Some of these intervals might be empty because the right endpoint is lower than the left endpoint, we have to filter accordingly as seen in <code>(s,t)for a,b in I for s,t in[(max((x-b,a-x)[v],l),min((x-a,b-x)[v],h)),(a,min(b,l-1)),(max(a,h+1),b)]if s&lt;=t</code>. Here, <code>v</code> indicates whether it's a addition or subtraction by checking the term after the sign is a number or <code>acc</code> itself.</p>
+<p>So now that we have processed each interval to the next interval(s), how do we merge them? Well, good thing I had already did a long explanation on this last year, so <a href="https://russelldash332.github.io/posts/advent-of-code-golf-2025.html#day-5-295-bytes">go check it out</a>. This time, there were some additional tweaks done and hopefully a permanent upgrade.</p>
+<p>Previously the individual merge's check was <code>r.append(r and(a:=r[-1])[1]&gt;=j[0]&lt;=j[1]&gt;=a[0]and[r.pop(),min(a[0],j[0]),max(a[1],j[1])][1:]or j)</code>. Now we can shorten it to <code>I.append(I and-~(a:=I[-1])[1]&gt;=j[0]!=I.pop()and[a[0],j[1]]or j))</code> due to several reasons:</p>
+<ul>
+<li><code>I.pop()</code> is always an interval, so we can move it out of the list and chain with the <code>!=</code> sign to avoid doing the <code>[1:]</code> slicing.</li>
+<li>Only now I realize that for both this day and 2025 Day 5, the intervals are only for integers, meaning merging <code>[a, b]</code> and <code>[b+1, c]</code> will result in <code>[a, c]</code> instead of remaining the same. I didn't have to do this last year because the intervals were not that many so I saved more characters, but this time it's a tad more crucial to reduce the number of intervals whenever you can, thus the check is now <code>-~a[1]&gt;=j[0]</code> instead of the usual <code>a[1]&gt;=j[0]</code>. A necessary sacrifice.</li>
+<li>This is also something that only now I realize: note that <code>a</code> is the already existing interval in the list, and <code>j</code> is the incoming interval to be added to <code>I</code>. We know that <code>j[0]&lt;=j[1]</code> due to the interval being non-empty. Since we have sorted <code>J</code> by their left endpoint (and then their right endpoint), we know that <code>a</code>'s left endpoint will be guaranteed to never be higher than <code>j</code>'s left endpoint, so we know that <code>a[0]&lt;=j[0]</code> is guaranteed. As such, the only blocker to when the two intervals don't get merge is when <code>a[1]&lt;j[0]</code>, which is why we can finally eliminate the entire <code>&lt;=j[1]&gt;=a[0]</code> segment, and change <code>min(a[0],j[0])</code> to <code>a[0]</code>.</li>
+<li>However, we don't know whether <code>a[1]</code> or <code>j[1]</code> is greater, so normally we have to keep the <code>max(a[1],j[1])</code>. This is the subtle part, but notice that all the intervals we represent in <code>I</code> or <code>J</code> <strong>at all times are non-overlapping</strong>, just possibly adjacent. As such, we can always safely use <code>j[1]</code>, but of course this is <strong>not generalizable when the input intervals overlap</strong>.</li>
+</ul>
+<p>Here's a quick showcase on how the intervals are never overlapping at any point of time. We know that for a given $[a, b]$, the inverse interval is $$f^{-1}(a, b) = [\max(x-b, lo), \min(x-a, hi)] \cup [\max(a, hi+1), b] \cup [a, \min(b, lo-1)]$$</p>
+<p>Notice that these three set are pairwise non-overlapping, as the first is kept within $[lo, hi]$, the second always to the right of $hi$, and the last one to the left of $lo$.</p>
+<p>Now, suppose there is another interval $[a', b']$. We know that this doesn't overlap with $[a, b]$, but how do we tell of their inverses don't overlap too? Suppose the contrary, meaning there is a value $t$ that belongs to both $f^{-1}(a, b)$ and $f^{-1}(a', b')$, therefore $f(t) \in [a, b] \cap [a', b'] = \emptyset$, completing our proof.</p>
+<blockquote>
+<p>You learn something new every day (in this case, every year), I guess?</p>
+</blockquote>
+<p>Finally, after "upgrading" the interval merging code, all that's left is to settle the iteration direction for both parts. Since part 1 requires forward iteration and part 2 requires backward iteration, we set the iterated list to be <code>E[::1-2*k]</code> where <code>k==0</code> for part 1 and <code>k==1</code> for part 2. Consequently, we have to perform the forward evaluation of <code>2026</code> and the reverse engineering of <code>2026</code> twice. We can simply take the eval result <code>Z</code> in part 1 and the interval length sum <code>sum(b-a+1for a,b in I)</code> in part 2 using simple array indexing.</p>
+<p>We're missing one last step: the conversion from 467 bytes to 461 bytes. The distinction comes from how we represent the intervals: closed intervals vs open intervals! From previously representing <code>[2026, 2026]</code>, we do <code>(2025, 2027)</code>. This way, we can eliminate the need of <code>-~</code> and <code>~-</code> when updating the bounds when <code>if</code> keyword is present. Since now we want to have $lo &lt; acc &lt; hi$ instead of the old $lo \le acc \le hi$.</p>
+<p>Next, the casework for the "otherwise" case. We have $a &lt; acc_{old} &lt; b$ and now we have either $acc_{old} \ge hi$ or $acc_{old} \le lo$, thus the sign changed from <code>(max(a,h+1),b)</code> to <code>(max(a,h-1),b)</code>. Similarly <code>(a,min(b,l-1))</code> to <code>(a,min(b,l+1))</code> because now they are representative of open intervals. The condition for the merging is also shorter because now two intervals $(a, b)$ and $(c \ge a, d)$ are merged when <code>c &gt; b</code>, like $(2025, 2027)$ and $(2026, 2028)$ which are adjacent.</p>
+<p>In the end, the length of the interval $(a, b)$ in the result is changed from <code>b-a+1</code> to <code>b-a-1</code> or equivalently <code>b+~a</code>, before we sum them all to obtain the final answer for part 2.</p>
+<h3 id="day-12-508-bytes">Day 12 - 508 bytes</h3>
+<div class="aocgolf">
+<pre><code class="language-python">from functools import*;I=1e99;e='\n';g={n[-3]:[s:=e*-~w.find(e),z+s,w+s]for n,w,z in zip(*[iter(open(0).read().split(e*2))]*3)};k=(-1,S:=len(s),-S,1);m=S//2-1;q=-~S*m;f=cache(lambda r,d,l:[t:=g[r],D:={(q+m*d,d):0},Q:=[*D],[t[(l&gt;0)+1][u]&gt;'#'!=D.get(y:=(u,v),I)&gt;(x:=D[p,d]+w)!=D.update({y:x})!=Q.append(y)for p,d in Q for u,v,w in l and[(p,*z)for z in zip(k,f(t[2][p],d,l-1))]+[(p+d,-d,1)]or[(p+a,d,1)for a in k]]]and[D.get((q+m*a,[d,a][l&gt;0]),I)for a in k]);print('Part 1:',f('T',-1,9)[3],'\nPart 2: THE END!')
+</code></pre>
+</div>
+<blockquote>
+<p><strong>Update 13 December 2026:</strong> Most of my explanation below will mainly originate from the first cut code below, which has 796 bytes because it's non-recursive and works for rectangle grids. Little did I know the question explicitly states that the grids will be square, so this is no longer an input assumption. The main idea of the transition remains the same, just that there are more small tricks due to the fact that the grids are all squares with the same size. Time to sleep now :)</p>
+</blockquote>
+<div class="aocgolf">
+<pre><code class="language-python">Z=range(4);E=enumerate;K=-1j,-1,1,1j;I=1e99;L=lambda u,i,d,g:(D.get(v:=(u,i),I)&gt;d)*(u in g)and D.__setitem__(v,d)!=Q.append(v);G={n[-3]:[R:=len(m:=z.split())//2,C:=len(m[0])//2,H:={r+c*1jfor r,s in E(m)for c,t in E(s)if'#'&lt;t},P:=[R*(d.real+1)+C*(d.imag+1)*1jfor d in K]]and[{r+c*1j:t for r,s in E(w.split())for c,t in E(s)},P,[[D:={(s,0):0},Q:=[*D],[L(u[0]+d,0,D[u]+1,H)for u in Q for d in K],[D.get((v,0),I)for v in P]][3]for s in P]]for n,w,z in zip(*[iter(open(0).read().strip().split('\n\n'))]*3)};[[R:={p:[[D:={(c[s],s):0},Q:=[*D],[L(u,j,D[u,i]+G[m[u]][2][i][j],m)!=L(u+K[i],3-i,D[u,i]+1,m)for u,i in Q for j in Z],[D.get((c[j],j),I)for j in Z]][3]for s in Z]for p,(m,c,_)in G.items()},[G[p].__setitem__(2,R[p])for p in G]]for _ in'.'*9];print('Part 1:',G['T'][2][0][3],'\nPart 2: THE END!')
+</code></pre>
+</div>
+<p>Today's puzzle made me contemplate if I should assume grid size next time, since for the past few days, all of them are squares with some odd-number length (past few days were something like $141 \times 141$ and now $19 \times 19$). Now that I have tried to generalize it, the code becomes longer than I thought.</p>
+<p>Note that every room's mundane map has openings only at the four midpoints of the grid's edges. This is why I defined them to be <code>P:=[R*(d.real+1)+C*(d.imag+1)*1jfor d in K]</code>. Since the grid width is odd, <code>R = rows//2</code> will indicate the two vertical middle points' row-index. Same for the other two point's column-index using <code>C = cols//2</code>. For example, for a $5 \times 9$, the middle row is index 2, the middle column is index 4. Then, for <code>rows-1</code> and <code>cols-1</code>, this is basically just <code>R*2</code> and <code>C*2</code>. Therefore, I want to have $[(R, 0), (0, C), (2R, C), (R, 2C)]$ in this specific order. The multipler for the rows are $[1, 0, 2, 1]$ which matches the real part of the direction tuple $(-i, -1, 1, i)$ with each value being added by 1. The same goes for the columns.</p>
+<p>Now that we have the starting points, the next objective is to find the pairwise distance of these four points, possibly $\infty$ due to dead-ends, thus the BFS logic embedded inside. The end product is a $4 \times 4$ array that stores the pairwise distances. Other than this 2D-array, we should also have already parsed the recursive map using the same <code>complex</code>+<code>enumerate</code> trick.</p>
+<p>The hardest part is figuring the recursive expansion. Taking from the problem statement, the first ten rows of the example grid when expanded once from <code>T</code>, separated in 5-by-5s for readability:</p>
+<pre><code class="language-text">Room "9"
+(0+2j, 1)
+  |
+  v
+##.##  ##.##  ##.##  ##.##  ##.##
+###.#  #..##  ##..#  ##..#  ###.#     Room "9"
+..#..  ..#..  ..#..  ..#..  ..#.. &lt;-- (2+4j, 3)
+#.###  ##..#  #..##  #..##  #.###
+##.##  ##.##  ##.##  ##.##  ##.##
+
+##.##  ##.##  ##.##  ##.##  ##.##
+#..##  ###.#  #..##  ###.#  ##..#     Room "t"
+..#..  ..#..  ..#..  ..#..  ..#.. &lt;-- (2+4j, 3)
+##..#  #.###  ##..#  #.###  #..##
+##.##  ##.##  ##.##  ##.##  ##.##
+                ^
+                |
+             Room "t"
+             (4+2j, 2)
+</code></pre>
+<p>The coordinates in these labels refer to positions in the parent's recursive map, not coordinates within the displayed child maze. The second component identifies the side through which we enter that child room: 0 for left, 1 for top, 2 for bottom, and 3 for right.</p>
+<p>For each room and each entry side $i$, we now need to calculate the shortest distances to all four exit sides. This time, however, we are not working with individual cells. Instead, we construct a graph whose vertices are pairs $(u,i)$, where $u$ is a child-room position in the parent's recursive map and $i$ is the side through which we entered that child room.</p>
+<p>There are two kinds of transitions to handle:</p>
+<ul>
+<li><code>L(u,j,D[u,i]+G[m[u]][2][i][j],m)</code>: <strong>moving inside a child room</strong>. We can enter a child room through side $i$ and leave through side $j$. The cost is simply the previously calculated distance $dist_{child}[i][j]$. In terms of graph states, this is the transition $(u,i) \rightarrow (u,j)$.</li>
+<li><code>L(u+K[i],3-i,D[u,i]+1,m)</code>: <strong>moving between adjacent child rooms</strong>. We can cross the doorway through side $i$ into the neighboring child room at position $u+K[i]$. We enter that neighboring room through its opposite side, $3-i$. Since the two doorway cells are adjacent, this transition costs 1: $(u,i) \rightarrow (u+K[i],3-i)$.</li>
+</ul>
+<p>The important observation is that we never need to look inside a child room again. Its entire internal structure has already been summarized by its $4 \times 4$ distance matrix.</p>
+<p>We make use of the <a href="https://en.wikipedia.org/wiki/Bellman%E2%80%93Ford_algorithm#Improvements">SPFA (Shortest Path Faster Algorithm)</a>, which is a queue-based implementation of Bellman–Ford's repeated relaxation. Once the algorithm finishes, the distances to $(P[j], j)$ give us the four possible exit distances. The relaxation logic is packaged in the function <code>L</code>, which I also used for the earlier BFS.</p>
+<p>Repeating this for all four starting sides produces another $4 \times 4$ distance matrix, this time describing the expanded room. We can then replace the old matrices with the newly calculated ones and repeat the process. In this problem, we need 9 expansions, so we simply run this procedure 9 times.</p>
+<p>This is the key to avoiding the enormous expanded grid: regardless of how many times a room is expanded, we only ever store $4 \times 4$ distance matrices per room type. The actual maze is never constructed.</p>
+<p>After all the iterations, we output the answer to part 1 by doing <code>G['T'][2][0][3]</code>. Indexing <code>G['T'][2]</code> to obtain the current distance matrix for room <code>T</code>, and then we check from side 0 to side 3 by doing two more indexings. As usual, to end all things off, <code>'Part 2: THE END!'</code>.</p>
+<p>I will probably update this particular part again with the recursive version, which is very promising to be a much shorter code. Until then, congrats for reading the article this far and see you in Advent of Code 2027 for more golfed codes!</p></div></div>
+</section>
+<section id="footer">
+<div class="container">
+<ul class="copyright">
+<li>© Russell Saerang 2026. All rights reserved.</li>
+<li>Design: <a href="http://html5up.net" rel="noopener noreferrer" target="_blank">HTML5 UP</a></li>
+<li>Illustration: <a href="http://linkedin.com" rel="noopener noreferrer" target="_blank">LinkedIn</a> and <a href="http://unsplash.com" rel="noopener noreferrer" target="_blank">Unsplash</a></li>
+</ul>
+</div>
+</section>
+</div>
+<script src="../assets/js/jquery.min.js"></script>
+<script src="../assets/js/jquery.scrollex.min.js"></script>
+<script src="../assets/js/jquery.scrolly.min.js"></script>
+<script src="../assets/js/browser.min.js"></script>
+<script src="../assets/js/breakpoints.min.js"></script>
+<script src="../assets/js/util.js"></script>
+<script src="../assets/js/main.js"></script>
+<link href="../assets/css/highlight.min.css" rel="stylesheet"/>
+<script src="../assets/js/highlight.min.js"></script>
+<script>hljs.highlightAll(); hljs.addPlugin(
+        new CopyButtonPlugin({
+            autohide: false,
+            callback: (text, el) => console.log("Copied to clipboard", text),
+    }));
+</script>
+</div></body>
+</html>

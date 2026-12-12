@@ -171,10 +171,10 @@ output z for part 2
 <p>Using the golfed <code>merge_intervals</code> function as is, however, will be suboptimal, as this is only done once and therefore need not be done as a function, so I had to do a bunch of workarounds to end up with my final solution.</p>
 <p>Changing the lambda function <code>h</code> to be directly computed with computing <code>k:=h(r[-1],j)</code> was rather straightforward, but the real fun only comes when golfing the <code>[r.pop(),r.append(k)]if r and(k:=h(r[-1],j))else r.append(j)</code> part.</p>
 <p>First, as <code>h</code> is only called once we can unpack <code>h(r[-1],j)</code> so we have the following.</p>
-<pre><code class="language-python">[r.pop(),r.append(k)]if r and(k:=0if(a:=r[-1])&lt;j[0]or j[1]&lt;a[0]else[min(a[0],j[0]),max(a[1],j[1])])else r.append(j)
+<pre><code class="language-python">[r.pop(),r.append(k)]if r and(k:=0if(a:=r[-1])[1]&lt;j[0]or j[1]&lt;a[0]else[min(a[0],j[0]),max(a[1],j[1])])else r.append(j)
 </code></pre>
 <p>Then, we want to remove the double appends to become one, so can combine this by removing the walrus assignment to <code>k</code>.</p>
-<pre><code class="language-python">r.append(r and(j if(a:=r[-1])&lt;j[0]or j[1]&lt;a[0]else[r.pop(),min(a[0],j[0]),max(a[1],j[1])][1:])or j)
+<pre><code class="language-python">r.append(r and(j if(a:=r[-1])[1]&lt;j[0]or j[1]&lt;a[0]else[r.pop(),min(a[0],j[0]),max(a[1],j[1])][1:])or j)
 </code></pre>
 <p>The reason why this works is the short-circuiting of Python boolean evaluations. The code above is in the form of <code>a and b or c</code>. This breakdown will consider the <em>truthy</em> (is not necessrily equal to <code>True</code> but converting it bool will result in <code>True</code>) and <em>falsey</em> (basically the opposite) values of <code>a</code>, <code>b</code>, and <code>c</code>.</p>
 <ul>
@@ -183,19 +183,19 @@ output z for part 2
 </ul>
 <p>Therefore, it will return <code>b</code> <strong>if and only if</strong> <code>a</code> and <code>b</code> is truthy. In our code's case, we pop return <code>(j if ... [1:])</code> <strong>if and only if</strong> <code>r</code> is non-empty (since <code>(j if ... [1:])</code> is by default truthy) and return <code>j</code> otherwise.</p>
 <p><strong>This is not the final version yet</strong>. Notice that the standalone <code>j</code> appears twice, so if I invert the conditionals, I might end up with a shorter alternative with one less <code>j</code>, and in fact, I actually did!</p>
-<p>Notice that we need both <code>r</code> being non-empty and <code>(a:=r[-1])&lt;j[0]or j[1]&lt;a[0]</code> to be <strong><code>False</code></strong> in order to do two things: pop from <code>r</code> and return <code>min(a[0],j[0]),max(a[1],j[1])</code>, which I subsequently combined into a single statement <code>[r.pop(),min(a[0],j[0]),max(a[1],j[1])][1:]</code>. Next, what I did was inverting the <code>(a:=r[-1])&lt;j[0]or j[1]&lt;a[0]</code> condition to be <code>(a:=r[-1])&gt;=j[0]and j[1]&gt;=a[0]</code>, and then removing the <code>and</code> to become <code>(a:=r[-1])&gt;=j[0]&lt;=j[1]&gt;=a[0]</code> because <code>j[0]&lt;=j[1]</code> in any interval anyway. Now, I want <code>r</code> to be non-empty and this <em>new condition</em> to be <code>True</code> to return <code>min(a[0],j[0]),max(a[1],j[1])</code>, otherwise <code>j</code>.</p>
+<p>Notice that we need both <code>r</code> being non-empty and <code>(a:=r[-1])[1]&lt;j[0]or j[1]&lt;a[0]</code> to be <strong><code>False</code></strong> in order to do two things: pop from <code>r</code> and return <code>min(a[0],j[0]),max(a[1],j[1])</code>, which I subsequently combined into a single statement <code>[r.pop(),min(a[0],j[0]),max(a[1],j[1])][1:]</code>. Next, what I did was inverting the <code>(a:=r[-1])[1]&lt;j[0]or j[1]&lt;a[0]</code> condition to be <code>(a:=r[-1])[1]&gt;=j[0]and j[1]&gt;=a[0]</code>, and then removing the <code>and</code> to become <code>(a:=r[-1])[1]&gt;=j[0]&lt;=j[1]&gt;=a[0]</code> because <code>j[0]&lt;=j[1]</code> in any interval anyway. Now, I want <code>r</code> to be non-empty and this <em>new condition</em> to be <code>True</code> to return <code>min(a[0],j[0]),max(a[1],j[1])</code>, otherwise <code>j</code>.</p>
 <p>This is where I extended the short-circuit boolean pattern: <code>a and b and c or d</code>. Basically, you need <code>a and b and c</code> to be <code>True</code> to return <code>c</code>, but <code>d</code> otherwise. Since <code>c</code> is truthy in our context (the pair represented as a list of two elements), we just need to ensure <code>a</code> and <code>b</code> are truthy. This pattern matches the condition <strong>[non-empty <code>r</code>]</strong> and <strong>[new condition]</strong> having to be truthy, and so I came up with the finalized version.</p>
-<pre><code class="language-python"># version 1 for comparison, 115 bytes
-[r.pop(),r.append(k)]if r and(k:=0if(a:=r[-1])&lt;j[0]or j[1]&lt;a[0]else[min(a[0],j[0]),max(a[1],j[1])])else r.append(j)
+<pre><code class="language-python"># version 1 for comparison, 118 bytes
+[r.pop(),r.append(k)]if r and(k:=0if(a:=r[-1])[1]&lt;j[0]or j[1]&lt;a[0]else[min(a[0],j[0]),max(a[1],j[1])])else r.append(j)
 
-# version 2 for comparison, 99 bytes
-r.append(r and(j if(a:=r[-1])&lt;j[0]or a[1]&lt;j[0]else[r.pop(),min(a[0],j[0]),max(a[1],j[1])][1:])or j)
+# version 2 for comparison, 102 bytes
+r.append(r and(j if(a:=r[-1])[1]&lt;j[0]or a[1]&lt;j[0]else[r.pop(),min(a[0],j[0]),max(a[1],j[1])][1:])or j)
 
-# finalized version, 93 bytes
-r.append(r and(a:=r[-1])&gt;=j[0]&lt;=j[1]&gt;=a[0]and[r.pop(),min(a[0],j[0]),max(a[1],j[1])][1:]or j)
+# finalized version, 96 bytes
+r.append(r and(a:=r[-1])[1]&gt;=j[0]&lt;=j[1]&gt;=a[0]and[r.pop(),min(a[0],j[0]),max(a[1],j[1])][1:]or j)
 
 # a: r
-# b: (a:=r[-1])&gt;=j[0]&lt;=j[1]&gt;=a[0]
+# b: (a:=r[-1])[1]&gt;=j[0]&lt;=j[1]&gt;=a[0]
 # c: [r.pop(),min(a[0],j[0]),max(a[1],j[1])][1:]
 # d: j
 </code></pre>

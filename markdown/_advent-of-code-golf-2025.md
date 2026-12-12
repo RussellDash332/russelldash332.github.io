@@ -187,13 +187,13 @@ Changing the lambda function `h` to be directly computed with computing `k:=h(r[
 First, as `h` is only called once we can unpack `h(r[-1],j)` so we have the following.
 
 ```python
-[r.pop(),r.append(k)]if r and(k:=0if(a:=r[-1])<j[0]or j[1]<a[0]else[min(a[0],j[0]),max(a[1],j[1])])else r.append(j)
+[r.pop(),r.append(k)]if r and(k:=0if(a:=r[-1])[1]<j[0]or j[1]<a[0]else[min(a[0],j[0]),max(a[1],j[1])])else r.append(j)
 ```
 
 Then, we want to remove the double appends to become one, so can combine this by removing the walrus assignment to `k`.
 
 ```python
-r.append(r and(j if(a:=r[-1])<j[0]or j[1]<a[0]else[r.pop(),min(a[0],j[0]),max(a[1],j[1])][1:])or j)
+r.append(r and(j if(a:=r[-1])[1]<j[0]or j[1]<a[0]else[r.pop(),min(a[0],j[0]),max(a[1],j[1])][1:])or j)
 ```
 
 The reason why this works is the short-circuiting of Python boolean evaluations. The code above is in the form of `a and b or c`. This breakdown will consider the *truthy* (is not necessrily equal to `True` but converting it bool will result in `True`) and *falsey* (basically the opposite) values of `a`, `b`, and `c`.
@@ -205,22 +205,22 @@ Therefore, it will return `b` **if and only if** `a` and `b` is truthy. In our c
 
 **This is not the final version yet**. Notice that the standalone `j` appears twice, so if I invert the conditionals, I might end up with a shorter alternative with one less `j`, and in fact, I actually did!
 
-Notice that we need both `r` being non-empty and `(a:=r[-1])<j[0]or j[1]<a[0]` to be **`False`** in order to do two things: pop from `r` and return `min(a[0],j[0]),max(a[1],j[1])`, which I subsequently combined into a single statement `[r.pop(),min(a[0],j[0]),max(a[1],j[1])][1:]`. Next, what I did was inverting the `(a:=r[-1])<j[0]or j[1]<a[0]` condition to be `(a:=r[-1])>=j[0]and j[1]>=a[0]`, and then removing the `and` to become `(a:=r[-1])>=j[0]<=j[1]>=a[0]` because `j[0]<=j[1]` in any interval anyway. Now, I want `r` to be non-empty and this *new condition* to be `True` to return `min(a[0],j[0]),max(a[1],j[1])`, otherwise `j`.
+Notice that we need both `r` being non-empty and `(a:=r[-1])[1]<j[0]or j[1]<a[0]` to be **`False`** in order to do two things: pop from `r` and return `min(a[0],j[0]),max(a[1],j[1])`, which I subsequently combined into a single statement `[r.pop(),min(a[0],j[0]),max(a[1],j[1])][1:]`. Next, what I did was inverting the `(a:=r[-1])[1]<j[0]or j[1]<a[0]` condition to be `(a:=r[-1])[1]>=j[0]and j[1]>=a[0]`, and then removing the `and` to become `(a:=r[-1])[1]>=j[0]<=j[1]>=a[0]` because `j[0]<=j[1]` in any interval anyway. Now, I want `r` to be non-empty and this *new condition* to be `True` to return `min(a[0],j[0]),max(a[1],j[1])`, otherwise `j`.
 
 This is where I extended the short-circuit boolean pattern: `a and b and c or d`. Basically, you need `a and b and c` to be `True` to return `c`, but `d` otherwise. Since `c` is truthy in our context (the pair represented as a list of two elements), we just need to ensure `a` and `b` are truthy. This pattern matches the condition **[non-empty `r`]** and **[new condition]** having to be truthy, and so I came up with the finalized version.
 
 ```python
-# version 1 for comparison, 115 bytes
-[r.pop(),r.append(k)]if r and(k:=0if(a:=r[-1])<j[0]or j[1]<a[0]else[min(a[0],j[0]),max(a[1],j[1])])else r.append(j)
+# version 1 for comparison, 118 bytes
+[r.pop(),r.append(k)]if r and(k:=0if(a:=r[-1])[1]<j[0]or j[1]<a[0]else[min(a[0],j[0]),max(a[1],j[1])])else r.append(j)
 
-# version 2 for comparison, 99 bytes
-r.append(r and(j if(a:=r[-1])<j[0]or a[1]<j[0]else[r.pop(),min(a[0],j[0]),max(a[1],j[1])][1:])or j)
+# version 2 for comparison, 102 bytes
+r.append(r and(j if(a:=r[-1])[1]<j[0]or a[1]<j[0]else[r.pop(),min(a[0],j[0]),max(a[1],j[1])][1:])or j)
 
-# finalized version, 93 bytes
-r.append(r and(a:=r[-1])>=j[0]<=j[1]>=a[0]and[r.pop(),min(a[0],j[0]),max(a[1],j[1])][1:]or j)
+# finalized version, 96 bytes
+r.append(r and(a:=r[-1])[1]>=j[0]<=j[1]>=a[0]and[r.pop(),min(a[0],j[0]),max(a[1],j[1])][1:]or j)
 
 # a: r
-# b: (a:=r[-1])>=j[0]<=j[1]>=a[0]
+# b: (a:=r[-1])[1]>=j[0]<=j[1]>=a[0]
 # c: [r.pop(),min(a[0],j[0]),max(a[1],j[1])][1:]
 # d: j
 ```
